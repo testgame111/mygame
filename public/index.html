@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Онлайн шарики</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="menus-wrapper">
+        <div id="menu">
+            <h1>Введите ник</h1>
+            <input id="nickname" maxlength="10" placeholder="Имя" />
+            <button id="playBtn">Play</button>
+        </div>
+
+        <div id="colorMenu">
+            <h2>Выберите цвет</h2>
+            <div id="colorPicker"></div>
+        </div>
+    </div>
+
+    <!-- === Меню клана === -->
+    <div id="clanMenu">
+        <h2>Кланы</h2>
+
+        <!-- список кланов -->
+        <div id="clanList"></div>
+
+        <!-- создание клана -->
+        <input id="clanNameInput" maxlength="10" placeholder="Имя клана" />
+        <button id="createClanBtn">Создать</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

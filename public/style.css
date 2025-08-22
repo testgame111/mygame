@@ -1,0 +1,200 @@
+/* style.css */
+
+body {
+    margin: 0;
+    background-color: #2b2b2b;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    background-color: green;
+    border: 3px solid #000;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* общий контейнер для двух меню */
+#menus-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 40px; /* расстояние между окнами */
+    z-index: 10;
+}
+
+/* стили для обоих окон */
+#menu,
+#colorMenu {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-width: 200px;
+}
+
+#menu h1,
+#colorMenu h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* поле ника */
+#menu input {
+    padding: 8px;
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+/* кнопка */
+#menu button {
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#menu button:hover {
+    background-color: #218838;
+}
+
+/* палитра цветов */
+#colorPicker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* по 4 кружка в ряд */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border: 2px solid black;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-radius 0.2s;
+}
+
+.color-option.selected {
+    border-radius: 6px; /* выбранный квадрат */
+}
+
+/* при узком экране окна становятся друг под другом */
+@media (max-width: 800px) {
+    #menus-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* ===== Чат ===== */
+#chatInput {
+    position: absolute;
+    bottom: 120px; /* выше полоски здоровья */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    font-size: 18px;
+    border: 2px solid rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    outline: none;
+    z-index: 20;
+    display: none; /* по умолчанию скрыто */
+    background: rgba(0, 0, 0, 0.4); /* полупрозрачный фон */
+    color: white;
+    text-align: center;
+}
+
+/* === Меню клана === */
+#clanMenu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: none; /* по умолчанию скрыто */
+    z-index: 15;
+    text-align: center;
+    min-width: 240px;
+}
+
+#clanMenu h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* список кланов */
+.clan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    margin: 4px 0;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+}
+
+.clan-row span {
+    color: white;
+    font-size: 16px;
+}
+
+.clan-row button {
+    background: transparent;
+    border: none;
+    color: #00ccff;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.clan-row button:hover {
+    text-decoration: underline;
+}
+
+/* кнопки под списком (создать / покинуть / удалить) */
+#clanMenu input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+    text-align: center;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+#clanMenu button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 8px;
+    background: #444;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#clanMenu button:hover {
+    background: #666;
+}
